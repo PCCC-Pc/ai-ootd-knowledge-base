@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f4f3ef" />
+<title>AI OOTD｜智慧個人穿搭推薦</title>
+<link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">O.</div><div><div class="brand-name">AI OOTD</div><div class="brand-sub">YOUR PERSONAL STYLE STUDIO</div></div></div>
+  <div class="top-actions"><span class="privacy-pill">◉ 資料儲存於此瀏覽器</span><button class="btn btn-secondary" onclick="exportData()">匯出資料 ↗</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <p class="side-label">WORKSPACE</p>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-page="home"><span class="nav-ico">⌂</span>總覽</button>
+    <button data-page="wardrobe"><span class="nav-ico">▦</span>我的衣櫃</button>
+    <button data-page="planner"><span class="nav-ico">✳</span>穿搭工作室</button>
+    <button data-page="history"><span class="nav-ico">◷</span>穿搭收藏</button>
+    <button data-page="guide"><span class="nav-ico">ⓘ</span>使用說明</button>
+  </nav>
+  <div class="side-note"><strong>MAKE MORE WITH LESS.</strong>從現有衣物出發，讓每一天的穿搭更簡單，也多一點新靈感。</div>
+</aside>
+<main class="main">
+<section class="page active" id="page-home">
+  <div class="hero"><div class="hero-copy"><div class="eyebrow">PERSONAL OUTFIT ASSISTANT</div><h2>今天，穿出<br>你的理想日常。</h2><p>整理衣櫃、描述今天的場合與風格，讓生成式 AI 協助你探索更多搭配可能。</p><button class="btn btn-primary" onclick="showPage('planner')">開始規劃穿搭 <span>→</span></button></div><div class="hero-art"><div class="look-stack"><div class="look-card one">▤</div><div class="look-card two">◌</div><div class="look-card three">✳</div></div></div></div>
+  <div class="stats"><div class="stat"><span>衣櫃單品</span><strong id="stat-items">0</strong></div><div class="stat"><span>已收藏穿搭</span><strong id="stat-looks">0</strong></div><div class="stat"><span>可用類別</span><strong id="stat-cats">0</strong></div></div>
+  <div class="section-row"><h3>從這裡開始</h3><small>YOUR NEXT STEP</small></div>
+  <div class="quick-grid"><button class="quick-card" onclick="showPage('wardrobe')"><div class="qicon">▦</div><strong>建立你的數位衣櫃</strong><span>新增衣物，整理現有單品</span></button><button class="quick-card" onclick="showPage('planner')"><div class="qicon">✳</div><strong>生成今日穿搭 Prompt</strong><span>把衣櫃與需求交給 AI</span></button><button class="quick-card" onclick="showPage('history')"><div class="qicon">◷</div><strong>查看穿搭收藏</strong><span>保存喜歡的搭配與圖片</span></button></div>
+  <div class="section-row"><h3>今日穿搭靈感</h3><small>START WITH YOUR CLOSET</small></div>
+  <div class="panel" style="display:flex;align-items:center;gap:15px"><div style="width:48px;height:48px;border-radius:15px;background:#e8ebe5;display:grid;place-items:center;font-size:23px">☁</div><div style="flex:1"><strong style="font-size:12px">先從衣櫃裡的單品開始</strong><div class="tiny">加入幾件常穿衣物，就能開始建立你的專屬穿搭 Prompt。</div></div><button class="btn btn-outline" onclick="showPage('wardrobe')">前往衣櫃 →</button></div>
+</section>
+<section class="page" id="page-wardrobe">
+  <div class="page-head"><div><div class="eyebrow">YOUR DIGITAL CLOSET</div><h1>我的衣櫃</h1><p>把已經擁有的衣物整理起來，穿搭推薦就從這裡出發。</p></div><button class="btn btn-primary" onclick="openItemModal()">＋ 新增衣物</button></div>
+  <div class="toolbar"><input class="search" id="wardrobeSearch" placeholder="搜尋衣物名稱或顏色…" oninput="renderWardrobe()"><div id="categoryFilters" class="toolbar"><button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="上衣">上衣</button><button class="filter" data-filter="下身">下身</button><button class="filter" data-filter="外套">外套</button><button class="filter" data-filter="鞋子">鞋子</button><button class="filter" data-filter="配件">配件</button></div></div>
+  <div class="wardrobe-grid" id="wardrobeGrid"></div>
+  <div class="footer-note">小提醒：第一版由使用者手動分類衣物，避免自動辨識錯誤影響推薦。</div>
+</section>
+<section class="page" id="page-planner">
+  <div class="page-head"><div><div class="eyebrow">OUTFIT GENERATION STUDIO</div><h1>穿搭工作室</h1><p>先整理你的穿搭需求，再將 Prompt 交給文字與圖像生成模型。</p></div></div>
+  <div class="planner-layout">
+    <div class="panel form-panel"><h3>今天想怎麼穿？</h3><p>選擇條件，建立專屬推薦指令。</p>
+      <div class="form-grid">
+        <div class="field"><label for="occasion">穿搭場合</label><select id="occasion"><option>日常外出</option><option>上課</option><option>上班</option><option>約會</option><option>朋友聚會</option><option>正式活動</option><option>居家休閒</option></select></div>
+        <div class="field"><label for="style">偏好風格</label><select id="style"><option>簡約韓系</option><option>極簡清冷</option><option>休閒自然</option><option>甜美柔和</option><option>街頭率性</option><option>正式俐落</option><option>復古文藝</option></select></div>
+        <div class="field"><label for="weather">天氣／溫度</label><select id="weather"><option>涼爽（15–20°C）</option><option>偏冷（15°C 以下）</option><option>舒適（20–25°C）</option><option>溫暖（25–30°C）</option><option>炎熱（30°C 以上）</option><option>下雨／潮濕</option><option>自行補充</option></select></div>
+        <div class="field"><label for="colorMood">色彩偏好</label><select id="colorMood"><option>不限，依衣櫃搭配</option><option>低飽和、中性色</option><option>黑白灰</option><option>大地色系</option><option>明亮活潑</option><option>深色系</option></select></div>
+        <div class="field full"><label for="extraNeeds">其他需求（選填）</label><textarea id="extraNeeds" placeholder="例如：需要走很多路、想穿得顯俐落、避免太厚重、希望能搭配某件外套……"></textarea></div>
+      </div>
+      <div class="divider"></div><div class="tiny" id="planner-closet-count">目前衣櫃有 0 件單品。</div>
+      <button class="btn btn-primary" style="width:100%;margin-top:13px" onclick="buildTextPrompt()">✳ 建立 AI 文字推薦 Prompt</button>
+    </div>
+    <div class="panel output-panel"><h3>AI 文字推薦流程</h3><p>將下方 Prompt 複製到文字生成模型，生成後貼回結果。</p>
+      <div class="step"><div class="stepnum">1</div><div><strong>建立並複製 Prompt</strong><p>系統會帶入衣櫃清單與你選擇的條件。</p></div></div>
+      <div class="prompt-box" id="textPrompt">尚未建立 Prompt。請先設定左側穿搭條件，再按下「建立 AI 文字推薦 Prompt」。</div>
+      <div class="output-actions"><button class="btn btn-secondary" id="copyTextPrompt" onclick="copyText('textPrompt')" disabled>複製文字 Prompt</button><button class="btn btn-outline" onclick="buildTextPrompt()">重新建立</button></div>
+      <div class="notice">操作方式：開啟 ChatGPT 或其他文字生成模型，貼上 Prompt 並生成結果。請保留模型操作畫面與 Prompt 截圖，作為期末報告的實作證明。</div>
+      <div class="divider"></div>
+      <div class="field"><label for="aiOutfitText">貼上 AI 產生的穿搭建議</label><textarea id="aiOutfitText" placeholder="將模型回覆的穿搭組合、搭配理由及注意事項貼在這裡……"></textarea></div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="buildImagePrompt()">建立圖像生成 Prompt →</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:17px" id="imagePromptPanel"><h3>AI 穿搭圖片生成</h3><p class="tiny">將文字推薦轉換為圖像指令，再交給圖像生成模型。</p><div class="prompt-box" id="imagePrompt">請先貼上 AI 文字推薦，再建立圖像生成 Prompt。</div><div class="output-actions"><button class="btn btn-secondary" id="copyImagePrompt" onclick="copyText('imagePrompt')" disabled>複製圖片 Prompt</button><button class="btn btn-outline" onclick="document.getElementById('generatedImageFile').click()">＋ 上傳生成圖片</button><input type="file" id="generatedImageFile" accept="image/*" hidden onchange="previewGeneratedImage(event)"></div><img id="generatedPreview" class="image-preview" alt="穿搭示意圖預覽"><div class="field" style="margin-top:13px"><label for="lookTitle">這組穿搭的名稱</label><input id="lookTitle" placeholder="例如：灰色針織 × 黑色長褲"></div><button class="btn btn-primary" style="margin-top:12px" onclick="saveLook()">♡ 收藏這組穿搭</button><div class="notice">圖片為 AI 生成的穿搭靈感示意，不代表精準虛擬試穿；實際服裝仍以衣櫃中的衣物為準。</div></div>
+</section>
+<section class="page" id="page-history">
+  <div class="page-head"><div><div class="eyebrow">YOUR OUTFIT JOURNAL</div><h1>穿搭收藏</h1><p>保存你喜歡的搭配組合與 AI 生成圖片，累積個人穿搭紀錄。</p></div><button class="btn btn-outline" onclick="exportData()">匯出備份 ↗</button></div>
+  <div class="history-grid" id="historyGrid"></div>
+</section>
+<section class="page" id="page-guide">
+  <div class="page-head"><div><div class="eyebrow">HOW IT WORKS</div><h1>使用說明</h1><p>目前版本採用「網頁整理資料＋外部模型生成」的方式完成操作流程。</p></div></div>
+  <div class="panel">
+    <h3 style="font-family:Georgia,serif;font-weight:500;margin:0 0 15px">如何完成一次 AI 穿搭推薦？</h3>
+    <div class="step"><div class="stepnum">1</div><div><strong>建立數位衣櫃</strong><p>進入「我的衣櫃」，新增衣物照片、名稱、類別、顏色與季節等資訊。</p></div></div>
+    <div class="step"><div class="stepnum">2</div><div><strong>設定穿搭條件</strong><p>進入「穿搭工作室」，選擇場合、風格、天氣、色彩偏好及其他需求。</p></div></div>
+    <div class="step"><div class="stepnum">3</div><div><strong>使用文字生成模型</strong><p>複製系統建立的文字 Prompt，貼到 ChatGPT 等文字生成模型，取得搭配組合與推薦理由。</p></div></div>
+    <div class="step"><div class="stepnum">4</div><div><strong>使用圖像生成模型</strong><p>將 AI 文字回覆貼回系統，建立圖像 Prompt，再交給圖像生成模型產生穿搭示意圖。</p></div></div>
+    <div class="step"><div class="stepnum">5</div><div><strong>收藏穿搭成果</strong><p>上傳生成圖片、輸入穿搭名稱並收藏，之後可在「穿搭收藏」查看。</p></div></div>
+    <div class="divider"></div><h3 style="font-family:Georgia,serif;font-weight:500;margin:0 0 10px">資料與版本限制</h3>
+    <ul style="font-size:11px;color:#747a74;line-height:2;padding-left:18px"><li>衣物資料與收藏內容儲存在目前瀏覽器的 LocalStorage，不會自動上傳到雲端。</li><li>清除瀏覽器網站資料、改用其他裝置或瀏覽器時，資料不會自動同步；請定期匯出 JSON 備份。</li><li>本版尚未串接模型 API，文字與圖片生成需在外部模型介面操作。</li><li>本版不提供精準虛擬試穿，也不會自動辨識衣物內容。</li></ul>
+    <button class="btn btn-secondary" onclick="downloadGuide()">下載操作紀錄說明</button>
+  </div>
+</section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>⌂</span>總覽</button><button data-page="wardrobe"><span>▦</span>衣櫃</button><button data-page="planner"><span>✳</span>穿搭</button><button data-page="history"><span>◷</span>收藏</button><button data-page="guide"><span>ⓘ</span>說明</button></nav>
+</div>
+<div class="modal-backdrop" id="itemModal" onclick="if(event.target===this)closeItemModal()"><div class="modal"><div class="modal-head"><h3>新增衣物</h3><button class="close" onclick="closeItemModal()">×</button></div><form id="itemForm" onsubmit="saveItem(event)"><div class="form-grid">
+  <div class="field full"><label>衣物照片（選填）</label><div class="upload">選擇一張衣物照片<input type="file" id="itemPhoto" accept="image/*" onchange="previewItemPhoto(event)"><img id="itemPhotoPreview" class="upload-preview" alt="衣物預覽"></div></div>
+  <div class="field"><label for="itemName">衣物名稱 *</label><input id="itemName" required placeholder="例如：灰色針織上衣"></div>
+  <div class="field"><label for="itemCategory">類別 *</label><select id="itemCategory" required><option>上衣</option><option>下身</option><option>外套</option><option>鞋子</option><option>配件</option></select></div>
+  <div class="field"><label for="itemColor">顏色</label><input id="itemColor" placeholder="例如：灰色"></div>
+  <div class="field"><label for="itemSeason">適合季節</label><select id="itemSeason"><option>四季</option><option>春季</option><option>夏季</option><option>秋季</option><option>冬季</option></select></div>
+  <div class="field full"><label for="itemStyle">風格標籤（選填）</label><input id="itemStyle" placeholder="例如：簡約、韓系、正式，以逗號分隔"></div>
+  </div><div class="output-actions" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn btn-secondary" onclick="closeItemModal()">取消</button><button type="submit" class="btn btn-primary">儲存衣物</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="./app.js"></script>
+
+</body>
+</html>
